@@ -426,7 +426,7 @@
 #     sway_max = st.number_input("Max Sway Max (deg)", 0, 30, int(get_default("single_leg_stance","max_sway_max",20)))
 #     if st.button("💾 Save Single Leg Stance"):
 #         save_cfg("single_leg_stance",
-#                  min_hold_min=duration_min, min_hold_max=duration_max,
+#                  min_hvaold_min=duration_min, min_hold_max=duration_max,
 #                  max_sway_min=sway_min, max_sway_max=sway_max)
 
 # # tandem_walk
@@ -614,16 +614,44 @@ def save_cfg(section, **kwargs):
         json.dump(cfg, f, indent=2)
     st.success(f"✅ {section.replace('_',' ').title()} settings saved!")
 
+# def two_col_inputs(label, key_min, key_max, min_val, max_val, step=1):
+#     col1, col2 = st.columns(2)
+#     with col1:
+#         val_min = st.number_input(
+#             f"{label} Min", min_val, max_val, int(get_default(key_min[0], key_min[1], min_val)), step=step
+#         )
+#     with col2:
+#         val_max = st.number_input(
+#             f"{label} Max", min_val, max_val, int(get_default(key_max[0], key_max[1], max_val)), step=step
+#         )
+#     return val_min, val_max
+
 def two_col_inputs(label, key_min, key_max, min_val, max_val, step=1):
+
+    min_val = float(min_val)
+    max_val = float(max_val)
+    step = float(step)
+
     col1, col2 = st.columns(2)
+
     with col1:
         val_min = st.number_input(
-            f"{label} Min", min_val, max_val, int(get_default(key_min[0], key_min[1], min_val)), step=step
+            f"{label} Min",
+            min_value=min_val,
+            max_value=max_val,
+            value=float(get_default(key_min[0], key_min[1], min_val)),
+            step=step
         )
+
     with col2:
         val_max = st.number_input(
-            f"{label} Max", min_val, max_val, int(get_default(key_max[0], key_max[1], max_val)), step=step
+            f"{label} Max",
+            min_value=min_val,
+            max_value=max_val,
+            value=float(get_default(key_max[0], key_max[1], max_val)),
+            step=step
         )
+
     return val_min, val_max
 
 # ===============================

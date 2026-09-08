@@ -118,7 +118,7 @@ def run_exercise_live(exercise_name, source=0):
 
     # Logging
     os.makedirs("logs", exist_ok=True)
-    log_path = f"logs/{exercise_name}_session.csv"
+    log_path = "logs/all_exercises_session.csv"
     logf = open(log_path, "a", newline="", encoding="utf-8")
     logwriter = csv.writer(logf)
     if os.stat(log_path).st_size == 0:
