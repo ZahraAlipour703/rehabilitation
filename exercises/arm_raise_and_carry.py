@@ -251,7 +251,7 @@ class ArmRaiseAndCarryChecker(BaseExerciseChecker):
         # carry / form params
         self.max_elbow_flexion = float(c.get("max_elbow_flexion_deg", 20))
         self.max_torso_tilt = float(c.get("max_torso_tilt_deg", 18))
-        self.carry_duration = float(c.get("carry_duration_sec", 20))  # how long to hold carry
+        self.carry_duration = float(c.get("carry_duration_sec", 4))  # how long to hold carry
         # fraction of time must be OK during carry (0-1)
         self.carry_min_ok_fraction = float(c.get("carry_min_ok_fraction", 0.9))
 

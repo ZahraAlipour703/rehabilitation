@@ -121,6 +121,36 @@ def arm_raise_and_carry_reference(num_frames=120):
         poses.append(pose)
     return poses
 
+def mini_squat_reference(num_frames=120):
+    """Reference squat cycle: stand -> squat -> stand"""
+    poses = []
+    for t in np.linspace(0, 1, num_frames):
+        cycle = (np.sin(2 * np.pi * t) * 0.5 + 0.5)  # 0..1..0
+        angle = 170 - cycle * 100  # knee flexion 170 -> 70 deg approx
+
+        hip_y = 0.68 + cycle * 0.12
+        knee_y = 0.88
+        ankle_y = 0.98
+
+        left_hip = (0.46, hip_y, 0)
+        right_hip = (0.54, hip_y, 0)
+        left_knee = (0.46, knee_y, 0)
+        right_knee = (0.54, knee_y, 0)
+        left_ankle = (0.46, ankle_y, 0)
+        right_ankle = (0.54, ankle_y, 0)
+
+        pose = {
+            "LEFT_HIP": left_hip,
+            "RIGHT_HIP": right_hip,
+            "LEFT_KNEE": left_knee,
+            "RIGHT_KNEE": right_knee,
+            "LEFT_ANKLE": left_ankle,
+            "RIGHT_ANKLE": right_ankle,
+        }
+        poses.append(pose)
+    return poses
+
+
 
 # mapping used by run_local.py to pick correct reference
 REFERENCE_FUNCTIONS = {
@@ -129,4 +159,5 @@ REFERENCE_FUNCTIONS = {
     "arm_raise_and_carry": arm_raise_and_carry_reference,
     # also allow alternate key
     "shoulder_abduction": arm_raise_and_carry_reference,
+    "mini_squat" : mini_squat_reference,
 }
