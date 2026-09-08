@@ -626,34 +626,6 @@ def save_cfg(section, **kwargs):
 #         )
 #     return val_min, val_max
 
-def two_col_inputs(label, key_min, key_max, min_val, max_val, step=1):
-
-    min_val = float(min_val)
-    max_val = float(max_val)
-    step = float(step)
-
-    col1, col2 = st.columns(2)
-
-    with col1:
-        val_min = st.number_input(
-            f"{label} Min",
-            min_value=min_val,
-            max_value=max_val,
-            value=float(get_default(key_min[0], key_min[1], min_val)),
-            step=step
-        )
-
-    with col2:
-        val_max = st.number_input(
-            f"{label} Max",
-            min_value=min_val,
-            max_value=max_val,
-            value=float(get_default(key_max[0], key_max[1], max_val)),
-            step=step
-        )
-
-    return val_min, val_max
-
 # ===============================
 # EXERCISE PANELS
 # ===============================
